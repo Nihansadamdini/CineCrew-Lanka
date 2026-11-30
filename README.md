@@ -75,7 +75,9 @@ Start the Angular development server:
 ng serve
 ```
 
-Open http://localhost:60448/
+Open the URL printed by Angular. By default, this is http://localhost:4200/.
+If port 4200 is already in use, start the server with `ng serve --port 4201`
+and open http://localhost:4201/.
 
 ### Backend
 

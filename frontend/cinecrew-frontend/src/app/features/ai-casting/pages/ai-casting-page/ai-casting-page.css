@@ -1,0 +1,589 @@
+
+/* =========================================
+   MAIN PAGE LAYOUT
+========================================= */
+
+.ai-casting-page {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(360px, 0.9fr);
+    gap: 26px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.talent-intelligence-card,
+.audition-studio-card {
+    background-color: #ffffff;
+    border: 1px solid #dedede;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   TALENT INTELLIGENCE HEADER
+========================================= */
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.card-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background-color: #E5E5E5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+}
+
+.card-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.card-heading {
+    min-width: 0;
+}
+
+.card-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 5px;
+}
+
+.card-heading p {
+    font-size: 13px;
+    color: #999999;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   CASTING BRIEF
+========================================= */
+
+.casting-brief {
+    margin-top: 60px;
+}
+
+.casting-brief label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666666;
+    margin-bottom: 10px;
+}
+
+.casting-brief textarea {
+    display: block;
+    width: 100%;
+    height: 133px;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: #E5E5E5;
+    border: 1px solid #BDBDBD;
+    border-radius: 10px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333333;
+    outline: none;
+}
+
+.casting-brief textarea::placeholder {
+    color: #999999;
+}
+
+.casting-brief textarea:focus {
+    border-color: #8B5CF6;
+}
+
+
+/* =========================================
+   REFERENCE IMAGE UPLOAD
+========================================= */
+
+.reference-upload {
+    margin-top: 20px;
+}
+
+.reference-upload input {
+    display: none;
+}
+
+.attach-reference {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #D0D0D0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #555555;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.attach-reference:hover {
+    background-color: #F3F3F3;
+}
+
+.attach-reference span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.image-preview img {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.image-preview-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.image-preview-details span {
+    font-size: 13px;
+    color: #555555;
+    overflow-wrap: anywhere;
+}
+
+.image-preview-details button {
+    width: fit-content;
+    border: none;
+    background: none;
+    color: #DC2626;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0;
+}
+
+
+/* =========================================
+   CASTING ACTION BUTTONS
+========================================= */
+
+.casting-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.casting-actions button {
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancel-button {
+    background-color: #FFFFFF;
+    border: 1px solid #D0D0D0;
+    color: #555555;
+}
+
+.cancel-button:hover {
+    background-color: #F3F3F3;
+}
+
+.submit-button {
+    background-color: #7C3AED;
+    border: 1px solid #7C3AED;
+    color: #FFFFFF;
+}
+
+.submit-button:hover {
+    background-color: #6D28D9;
+}
+
+
+/* =========================================
+   AUDITION STUDIO HEADER
+========================================= */
+
+.audition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.audition-heading {
+    min-width: 0;
+}
+
+.audition-heading h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.audition-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #999999;
+    line-height: 1.4;
+}
+
+.shortlist-counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background-color: #EDE9FE;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.shortlist-counter span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7C3AED;
+}
+
+.shortlist-counter small {
+    font-size: 11px;
+    color: #6D28D9;
+}
+
+
+/* =========================================
+   ACTOR LIST
+========================================= */
+
+.actor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 28px;
+}
+
+
+/* =========================================
+   ACTOR CARD
+========================================= */
+
+.actor-card {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.actor-avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.actor-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.actor-details {
+    min-width: 0;
+}
+
+.actor-details h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    overflow-wrap: anywhere;
+}
+
+.actor-details p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #888888;
+    overflow-wrap: anywhere;
+}
+
+.match-score {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background-color: #F0FDF4;
+    color: #15803D;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   ACTOR ACTION BUTTONS
+========================================= */
+
+.actor-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.actor-actions button {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.view-profile-button {
+    background-color: #FFFFFF;
+    border: 1px solid #D0D0D0;
+    color: #555555;
+}
+
+.shortlist-button {
+    background-color: #7C3AED;
+    border: 1px solid #7C3AED;
+    color: #FFFFFF;
+}
+
+.shortlist-button:disabled {
+    background-color: #EDE9FE;
+    border-color: #EDE9FE;
+    color: #6D28D9;
+    cursor: default;
+}
+
+
+/* =========================================
+   LARGE DESKTOP
+   1440px AND ABOVE
+========================================= */
+
+@media screen and (min-width: 1440px) {
+
+    .ai-casting-page {
+        grid-template-columns: minmax(0, 2fr) minmax(380px, 0.9fr);
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================
+   LAPTOP
+   1101px - 1439px
+========================================= */
+
+@media screen and (min-width: 1101px) and (max-width: 1439px) {
+
+    .ai-casting-page {
+        grid-template-columns: minmax(0, 1.6fr) minmax(350px, 1fr);
+        gap: 20px;
+    }
+
+    .talent-intelligence-card,
+    .audition-studio-card {
+        padding: 22px;
+    }
+
+    .actor-card {
+        grid-template-columns: 52px minmax(0, 1fr) 90px;
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .actor-avatar {
+        width: 52px;
+        height: 52px;
+    }
+
+    .actor-actions button {
+        padding: 7px 5px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET AND SMALL LAPTOP
+   601px - 1100px
+========================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .ai-casting-page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .talent-intelligence-card,
+    .audition-studio-card {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .actor-card {
+        grid-template-columns: 65px minmax(0, 1fr) auto;
+    }
+
+    .actor-avatar {
+        width: 65px;
+        height: 65px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+   481px - 600px
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .talent-intelligence-card,
+    .audition-studio-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .casting-brief {
+        margin-top: 35px;
+    }
+
+    .card-heading h2,
+    .audition-heading h2 {
+        font-size: 18px;
+    }
+
+    .card-heading p {
+        font-size: 12px;
+    }
+
+    .actor-card {
+        grid-template-columns: 55px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .actor-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .actor-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   480px AND BELOW
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .talent-intelligence-card,
+    .audition-studio-card {
+        padding: 15px;
+    }
+
+    .card-header {
+        gap: 10px;
+    }
+
+    .card-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .card-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .casting-brief {
+        margin-top: 30px;
+    }
+
+    .casting-actions {
+        flex-wrap: wrap;
+    }
+
+    .casting-actions button {
+        flex: 1;
+        padding: 10px 14px;
+    }
+
+    .audition-header {
+        flex-wrap: wrap;
+    }
+
+    .shortlist-counter {
+        padding: 6px 8px;
+    }
+
+    .actor-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
