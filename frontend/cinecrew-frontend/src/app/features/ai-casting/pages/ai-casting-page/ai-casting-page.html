@@ -1,1 +1,157 @@
-<p>ai-casting-page works!</p>
+
+<div class="ai-casting-page">
+
+    <!-- Left section: Talent Intelligence -->
+    <section class="talent-intelligence-card">
+
+        <div class="card-header">
+            <div class="card-icon">
+                <svg lucideBot></svg>
+            </div>
+
+            <div class="card-heading">
+                <h2>Talent intelligence</h2>
+                <p>
+                    Describe the actor, tone or production needs in natural language.
+                    Attach an optional reference image to guide the search.
+                </p>
+            </div>
+        </div>
+
+        <div class="casting-brief">
+            <label for="castingDescription">Casting Brief</label>
+
+            <textarea
+                id="castingDescription"
+                [(ngModel)]="castingDescription"
+                placeholder="Find a bilingual actor in their thirties with comedic timing who can lead a high-energy streaming service">
+            </textarea>
+        </div>
+
+        <div class="reference-upload">
+
+            <label for="referenceImage" class="attach-reference">
+                <span>+</span>
+                Attach reference
+            </label>
+
+            <input
+                #referenceInput
+                type="file"
+                id="referenceImage"
+                accept="image/*"
+                (change)="onImageSelected($event)"
+            >
+
+        </div>
+
+        @if (imagePreviewUrl) {
+            <div class="image-preview">
+
+                <img [src]="imagePreviewUrl" alt="Selected reference image">
+
+                <div class="image-preview-details">
+                    <span>{{ selectedImage?.name }}</span>
+
+                    <button
+                        type="button"
+                        (click)="removeSelectedImage(referenceInput)">
+                        Remove
+                    </button>
+                </div>
+
+            </div>
+        }
+
+        <div class="casting-actions">
+
+            <button
+                type="button"
+                class="cancel-button"
+                (click)="onCancel()">
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="submit-button"
+                (click)="onSubmit()">
+                Submit
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Right section: Audition Studio -->
+    <section class="audition-studio-card">
+
+        <!-- Audition Studio Header -->
+        <div class="audition-header">
+
+            <div class="audition-heading">
+                <h2>Audition Studio</h2>
+                <p>AI-powered actor recommendations</p>
+            </div>
+
+            <div class="shortlist-counter">
+                <span>{{ shortlistedActors.length }}</span>
+                <small>Shortlisted</small>
+            </div>
+
+        </div>
+
+
+        <!-- Actor Recommendations -->
+        <div class="actor-list">
+
+            @for (actor of actors; track actor.name) {
+
+                <div class="actor-card">
+
+                    <div class="actor-avatar">
+                        <img [src]="actor.image" [alt]="actor.name">
+                    </div>
+
+                    <div class="actor-details">
+
+                        <h3>{{ actor.name }}</h3>
+
+                        <p>{{ actor.role }} · Age {{ actor.age }}</p>
+
+                        <div class="match-score">
+                            {{ actor.match }}% Match
+                        </div>
+
+                    </div>
+
+                    <div class="actor-actions">
+
+                        <button
+                            type="button"
+                            class="view-profile-button">
+                            View Profile
+                        </button>
+
+                        <button
+                            type="button"
+                            class="shortlist-button"
+                            (click)="addToShortlist(actor.name)"
+                            [disabled]="shortlistedActors.includes(actor.name)">
+
+                            {{ shortlistedActors.includes(actor.name) ? 'Added' : 'Add to Shortlist' }}
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+
+    </section>
+
+</div>
