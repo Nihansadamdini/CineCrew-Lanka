@@ -1,0 +1,63 @@
+
+ACTOR_ID: ACT001
+NAME: Kasun Perera
+AGE: 28
+GENDER: Male
+LANGUAGES: Sinhala, English
+SKILLS: Martial arts, action acting, dancing
+EXPERIENCE: 5 years
+PHYSICAL_DESCRIPTION: Athletic build, short black hair, medium height
+PREVIOUS_ROLES: Action short films, television advertisements
+AVAILABILITY: Available
+
+---
+
+ACTOR_ID: ACT002
+NAME: Nethmi Fernando
+AGE: 25
+GENDER: Female
+LANGUAGES: Sinhala, English, Tamil
+SKILLS: Drama, singing, dancing, emotional acting
+EXPERIENCE: 4 years
+PHYSICAL_DESCRIPTION: Slim build, long black hair, medium height
+PREVIOUS_ROLES: Television dramas, university theatre
+AVAILABILITY: Available
+
+---
+
+ACTOR_ID: ACT003
+NAME: Dilan Jayawardena
+AGE: 34
+GENDER: Male
+LANGUAGES: Sinhala, English
+SKILLS: Martial arts, stunt performance, action acting
+EXPERIENCE: 9 years
+PHYSICAL_DESCRIPTION: Muscular build, tall, short hair
+PREVIOUS_ROLES: Action films, television commercials
+AVAILABILITY: Not available
+
+---
+
+ACTOR_ID: ACT004
+NAME: Amaya Silva
+AGE: 29
+GENDER: Female
+LANGUAGES: Sinhala, English
+SKILLS: Comedy, drama, singing
+EXPERIENCE: 6 years
+PHYSICAL_DESCRIPTION: Average build, shoulder-length hair
+PREVIOUS_ROLES: Theatre productions, comedy television
+AVAILABILITY: Available
+
+---
+
+ACTOR_ID: ACT005
+NAME: Ravi Senanayake
+AGE: 31
+GENDER: Male
+LANGUAGES: Sinhala, Tamil, English
+SKILLS: Drama, martial arts, horseback riding
+EXPERIENCE: 7 years
+PHYSICAL_DESCRIPTION: Athletic build, tall, dark hair
+PREVIOUS_ROLES: Historical dramas, action short films
+AVAILABILITY: Available
