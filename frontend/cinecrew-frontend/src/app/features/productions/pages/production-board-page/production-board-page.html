@@ -1,0 +1,92 @@
+<div class="page">
+    <a routerLink="/productions">&larr; All productions</a>
+    @if (production(); as p) {
+    <h2>{{ p.title }} <small>({{ p.type }})</small></h2>
+    }
+    @if (error()) { <p class="err">{{ error() }}</p> }
+
+    <div class="panel">
+        <h3>Team</h3>
+        <div class="chips">
+            @for (m of members(); track m.id) {
+            <span class="chip">{{ name(m.user_id) }}
+                @if (isDirector()) { <button class="x" (click)="removeMember(m.user_id)">x</button> }
+            </span>
+            } @empty {
+            <span>No team members yet</span>
+            }
+        </div>
+        @if (isDirector()) {
+        <div class="row">
+            <select [(ngModel)]="memberToAdd">
+                <option [ngValue]="null">Select person...</option>
+                @for (u of teamUsers(); track u.id) { <option [ngValue]="u.id">{{ u.name }}</option> }
+            </select>
+            <button (click)="addMember()">Add to team</button>
+        </div>
+        }
+    </div>
+
+    @if (isDirector()) {
+    <div class="panel">
+        <h3>New task</h3>
+        <div class="row">
+            <input [(ngModel)]="form.title" placeholder="Task title" />
+            <select [(ngModel)]="form.assignee_id">
+                <option [ngValue]="null">Unassigned</option>
+                @for (m of members(); track m.id) { <option [ngValue]="m.user_id">{{ name(m.user_id) }}</option> }
+            </select>
+            <input type="date" [(ngModel)]="form.due_date" />
+            <select [(ngModel)]="form.priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            <button (click)="createTask()">Add task</button>
+        </div>
+    </div>
+    }
+
+    <div class="board" cdkDropListGroup>
+        @for (col of columns; track col.key) {
+        <div class="column">
+            <h4>{{ col.label }} ({{ cols()[col.key].length }})</h4>
+            <div class="list" cdkDropList [cdkDropListData]="cols()[col.key]"
+                (cdkDropListDropped)="drop($event, col.key)">
+                @for (t of cols()[col.key]; track t.id) {
+                <div class="task" cdkDrag [cdkDragData]="t" (click)="open(t)">
+                    <strong>{{ t.title }}</strong>
+                    <span [class]="'badge ' + t.priority">{{ t.priority }}</span>
+                    <small>{{ name(t.assignee_id) }}</small>
+                    @if (t.due_date) { <small>Due {{ t.due_date }}</small> }
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+
+    @if (selected(); as t) {
+    <div class="overlay" (click)="close()">
+        <div class="modal" (click)="$event.stopPropagation()">
+            <h3>{{ t.title }}</h3>
+            <p>Status: {{ t.status }} | Priority: {{ t.priority }}</p>
+            <p>Assigned to: {{ name(t.assignee_id) }} | Due: {{ t.due_date ?? 'not set' }}</p>
+            <h4>Comments</h4>
+            @for (c of comments(); track c.id) {
+            <p class="comment"><b>{{ name(c.author_id) }}:</b> {{ c.content }}</p>
+            } @empty {
+            <p>No comments yet.</p>
+            }
+            <div class="row">
+                <input [(ngModel)]="newComment" placeholder="Write a comment" />
+                <button (click)="sendComment()">Send</button>
+            </div>
+            <div class="row">
+                @if (isDirector()) { <button class="danger" (click)="deleteTask()">Delete task</button> }
+                <button (click)="close()">Close</button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
