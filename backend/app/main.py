@@ -1,12 +1,24 @@
+from app.models.production import Production, ProductionMember, Task, TaskComment  # noqa: F401
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.database.session import get_db
+
+from app.database.session import Base, engine, get_db
+import app.models  # noqa: F401
+from app.routers import productions
+
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.APP_NAME)
+
+app.include_router(productions.router)
+app.include_router(productions.tasks_router)
+app.include_router(productions.misc_router)
+
 
 app.add_middleware(
     CORSMiddleware,
