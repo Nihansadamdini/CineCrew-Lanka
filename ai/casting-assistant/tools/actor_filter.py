@@ -71,8 +71,15 @@ def filter_actors(actors, requirements):
             continue
 
         # 5. Availability filtering
-        if actor["availability"].lower() != requirements["availability"].lower():
-            continue
+        required_availability = requirements["availability"].lower()
+
+        if required_availability in ["available", "available for filming"]:
+            if actor["availability"].lower() != "available":
+                continue
+
+        elif required_availability in ["not available", "unavailable"]:
+            if actor["availability"].lower() != "not available":
+                continue
 
         # Actor passed all filtering conditions
         eligible_actors.append(actor)
