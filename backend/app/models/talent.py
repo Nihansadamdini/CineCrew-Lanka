@@ -60,11 +60,11 @@ class Photo(Base):
     entity_id = Column(Integer, nullable=False)
 
     file_url = Column(String(500), nullable=False)
-    fiile_name = Column(String(255), nullable=False)
+    file_name = Column(String(255), nullable=False)
     mime_type = Column(String(50), nullable=False)
     file_size_bytes = Column(Integer, nullable=False)
 
-    caption = Column(String(255), nullable=False)
+    caption = Column(String(255), nullable=True)
     is_primary = Column(Boolean, default=False, nullable=False)
     display_order = Column(Integer, default=0, nullable=False)
 

@@ -12,6 +12,10 @@ import app.models  # noqa: F401
 from app.routers import productions, availability, bookings
 from app.routers import talent
 
+from pathlib import Path 
+from fastapi.staticfiles import StaticFiles 
+from app.routers import photos 
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.APP_NAME)
@@ -32,6 +36,10 @@ app.add_middleware(
 )
 
 app.include_router(talent.router)
+
+Path("uploads").mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+app.include_router(photos.router)
 
 @app.get("/health")
 def health():
