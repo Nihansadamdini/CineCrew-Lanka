@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.database.session import get_db
+from app.routers import talent 
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(talent.router)
 
 @app.get("/health")
 def health():
