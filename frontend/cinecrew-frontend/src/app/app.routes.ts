@@ -4,9 +4,14 @@ import { AiCastingPage } from './features/ai-casting/pages/ai-casting-page/ai-ca
 import { TalentPage } from './features/talent/pages/talent-page/talent-page';
 import { ProductionsPage } from './features/productions/pages/productions-page/productions-page';
 import { ProductionBoardPage } from './features/productions/pages/production-board-page/production-board-page';
+import { BookingFormComponent } from './features/bookings/booking-form.component';
+import { DirectorBookingsComponent } from './features/bookings/director-bookings.component';
+import { BookingInboxComponent } from './features/bookings/booking-inbox.component';
+import { AvailabilityCalendarComponent } from './features/bookings/availability-calendar.component';
 
 
 export const routes: Routes = [
+
   {
     path: '',
     component: DashboardLayout,
@@ -44,6 +49,27 @@ export const routes: Routes = [
         data: { title: 'Production Board', subtitle: 'Drag tasks across the board' }
       },
       { path: 'production-board', redirectTo: 'productions', pathMatch: 'full' },
+
+      {
+        path: 'bookings/new',
+        component: BookingFormComponent,
+        data: { title: 'New Booking', subtitle: 'Send a booking request' }
+      },
+      {
+        path: 'bookings/director',
+        component: DirectorBookingsComponent,
+        data: { title: 'My Booking Requests', subtitle: 'Confirm or cancel your requests' }
+      },
+      {
+        path: 'bookings/inbox',
+        component: BookingInboxComponent,
+        data: { title: 'Booking Inbox', subtitle: 'Accept or decline requests sent to you' }
+      },
+      {
+        path: 'bookings/availability',
+        component: AvailabilityCalendarComponent,
+        data: { title: 'Availability', subtitle: 'Booked, blocked and free dates' }
+      },
 
     ]
   }
