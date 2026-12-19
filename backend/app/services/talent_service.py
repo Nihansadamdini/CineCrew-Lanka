@@ -30,8 +30,8 @@ async def trigger_ai_reembed(talent_id: int) -> None:
 def attach_photos_and_apply_privacy(
     db: Session,
     profile: TalentProfile,
-    veiwer_user_id: Optional[int] = None,
-    can_veiw_contact: bool = True,
+    viewer_user_id: Optional[int] = None,
+    can_view_contact: bool = True,
 ) -> TalentProfileResponse:
     photos = (
         db.query(Photo)
@@ -43,9 +43,9 @@ def attach_photos_and_apply_privacy(
     response = TalentProfileResponse.model_validate(profile)
     response.photos = photos
 
-    is_owner = veiwer_user_id is not None and veiwer_user_id == profile.user_id
-    if not is_owner and not can_veiw_contact:
+    is_owner = viewer_user_id is not None and viewer_user_id == profile.user_id
+    if not is_owner and not can_view_contact:
         response.public_email = None
-        response.pubblic_phone = None
+        response.public_phone = None
 
     return response
