@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 def calculate_completion(profile: TalentProfile, photo_count: int) -> int:
     checks = [
         bool(profile.stage_name),
-        bool(profile_gender),
+        bool(profile.gender),
         profile.age_min is not None and profile.age_max is not None,
         profile.height_cm is not None,
         bool(profile.district),
