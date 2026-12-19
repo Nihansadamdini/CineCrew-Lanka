@@ -2,7 +2,8 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
+from app.routers import dev
+from app.routers import auth, dev, users
 from app.core.config import settings
 from app.database.session import get_db
 
@@ -15,7 +16,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
+app.include_router(dev.router)
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(dev.router)
 
 @app.get("/health")
 def health():
