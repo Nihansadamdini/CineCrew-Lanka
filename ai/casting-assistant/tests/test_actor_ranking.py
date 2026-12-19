@@ -1,46 +1,39 @@
-from retrieval.profileRAG import retrieve_actor_info
-from tools.actor_filter import filter_actors
+
 from tools.actor_ranking import rank_actors
 
 
-# 1. Define casting requirements
 requirements = {
-    "gender": "Male",
-    "min_age": 25,
-    "max_age": 35,
-    "skills": ["martial arts"],
-    "languages": ["Sinhala"],
-    "availability": "Available"
+    "skills": ["martial arts", "action acting"],
+    "languages": ["sinhala", "english"]
 }
 
 
-# 2. Retrieve relevant actors
-query = "Find a male actor aged 25 to 35 with martial arts skills"
-
-retrieved_actors = retrieve_actor_info(query)
-
-
-# 3. Filter eligible actors
-eligible_actors = filter_actors(
-    retrieved_actors,
-    requirements
-)
-
-
-# 4. Rank eligible actors
-ranked_actors = rank_actors(
-    eligible_actors,
-    requirements
-)
+actors = [
+    {
+        "name": "Kasun Perera",
+        "skills": ["martial arts", "action acting", "dancing"],
+        "languages": ["sinhala", "english"],
+        "experience": "5 years",
+        "previous_roles": "Action short films, television advertisements"
+    },
+    {
+        "name": "Ravi Senanayake",
+        "skills": ["drama", "martial arts", "horseback riding"],
+        "languages": ["sinhala", "tamil", "english"],
+        "experience": "7 years",
+        "previous_roles": "Historical dramas, action short films"
+    }
+]
 
 
-# 5. Display ranked actors
-print("\n========== RANKED ACTORS ==========\n")
+ranked_actors = rank_actors(actors, requirements)
+
+
+print("\n========== ACTOR RANKING RESULTS ==========\n")
 
 for actor in ranked_actors:
 
     print("Name:", actor["name"])
     print("Score:", actor["score"])
-    print("Experience:", actor["experience"])
-    print("Skills:", actor["skills"])
-    print("------------------------------------")
+    print("Score breakdown:", actor["score_breakdown"])
+    print("----------------------------------------")

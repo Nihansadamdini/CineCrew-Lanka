@@ -5,9 +5,13 @@ from tools.actor_ranking import rank_actors
 from agent.requirement_agent import analyze_requirements
 
 
+# ==========================================================
+# 1. VALIDATE CASTING REQUIREMENTS
+# ==========================================================
+
 def validate_requirements(requirements):
 
-    # 1. Check whether all required fields exist
+    # Check whether all required fields exist
     required_fields = [
         "gender",
         "min_age",
@@ -18,10 +22,11 @@ def validate_requirements(requirements):
     ]
 
     for field in required_fields:
+
         if field not in requirements:
             raise ValueError(f"Missing required field: {field}")
 
-    # 2. Check gender
+    # Validate gender
     if requirements["gender"] is None:
         raise ValueError("Gender is required.")
 
@@ -33,22 +38,22 @@ def validate_requirements(requirements):
     if requirements["gender"] not in ["male", "female"]:
         raise ValueError("Gender must be either male or female.")
 
-    # 3. Check minimum age
+    # Validate minimum age
     if requirements["min_age"] is None:
         raise ValueError("Minimum age is required.")
 
-    # 4. Check maximum age
+    # Validate maximum age
     if requirements["max_age"] is None:
         raise ValueError("Maximum age is required.")
 
-    # 5. Check age data types
+    # Validate age data types
     if type(requirements["min_age"]) != int:
         raise ValueError("Minimum age must be a number.")
 
     if type(requirements["max_age"]) != int:
         raise ValueError("Maximum age must be a number.")
 
-    # 6. Check age range
+    # Validate age range
     if requirements["min_age"] > requirements["max_age"]:
         raise ValueError(
             "Minimum age cannot be greater than maximum age."
@@ -57,7 +62,7 @@ def validate_requirements(requirements):
     if requirements["min_age"] < 1 or requirements["max_age"] > 100:
         raise ValueError("Age must be between 1 and 100.")
 
-    # 7. Check skills
+    # Validate skills
     if not isinstance(requirements["skills"], list):
         raise ValueError("Skills must be provided as a list.")
 
@@ -75,7 +80,7 @@ def validate_requirements(requirements):
     if not all(requirements["skills"]):
         raise ValueError("Skills cannot contain empty values.")
 
-    # 8. Check languages
+    # Validate languages
     if not isinstance(requirements["languages"], list):
         raise ValueError("Languages must be provided as a list.")
 
@@ -93,7 +98,7 @@ def validate_requirements(requirements):
     if not all(requirements["languages"]):
         raise ValueError("Languages cannot contain empty values.")
 
-    # 9. Check availability
+    # Validate availability
     if requirements["availability"] is None:
         raise ValueError("Availability is required.")
 
@@ -115,6 +120,10 @@ def validate_requirements(requirements):
     return True
 
 
+# ==========================================================
+# 2. RUN CASTING PIPELINE
+# ==========================================================
+
 def run_casting_pipeline(requirements):
 
     # Step 1: Generate a search query
@@ -125,37 +134,47 @@ def run_casting_pipeline(requirements):
         f"who speaks {', '.join(requirements['languages'])}"
     )
 
-    # Step 2: Retrieve relevant actors
-    retrieved_actors = retrieve_actor_info(query)
+    # Step 2: Retrieve relevant actors using metadata filters
+    retrieved_actors = retrieve_actor_info(query, requirements)
 
-    # Step 3: Filter eligible actors
+    # Step 3: Filter actors using hard requirements
     eligible_actors = filter_actors(
         retrieved_actors,
         requirements
     )
 
-    # Step 4: Rank eligible actors
+    # Step 4: Rank eligible actors using weighted scoring
     ranked_actors = rank_actors(
         eligible_actors,
         requirements
     )
 
-    # Step 5: Return results
+    # Step 5: Return ranked results
     return ranked_actors
 
 
+# ==========================================================
+# 3. RUN CASTING FROM NATURAL LANGUAGE DESCRIPTION
+# ==========================================================
 
 def run_casting_from_description(casting_description):
 
     try:
-        # Step 1: Analyze the casting description
+
+        # Step 1: Analyze the casting description using AI
         requirements = analyze_requirements(casting_description)
 
         # Step 2: Validate extracted requirements
         validate_requirements(requirements)
 
     except ValueError as error:
+
         print(f"\nCasting request failed: {error}")
+        return []
+
+    except RuntimeError as error:
+
+        print(f"\nAI requirement analysis failed: {error}")
         return []
 
     print("\n========== EXTRACTED REQUIREMENTS ==========\n")
@@ -165,4 +184,3 @@ def run_casting_from_description(casting_description):
     ranked_actors = run_casting_pipeline(requirements)
 
     return ranked_actors
-
