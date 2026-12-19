@@ -31,3 +31,6 @@ ai/casting-assistant/chroma_data/
 # Test and temporary files
 .pytest_cache/
 *.tmp
+
+#local uploaded media
+backend/uploads

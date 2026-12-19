@@ -25,7 +25,7 @@ def create_talent_profile(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    if current_user.role != "talent":
+    if current_user.role.name != "talent":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only users with the 'talent' role can create a talent profile.",
@@ -81,7 +81,7 @@ def list_talent_profiles(
 
     profiles = query.offset(skip).limit(limit).all()
     viewer_id = current_user.id if current_user else None
-    can_view_contact = bool(current_user and current_user.role in ["director", "admin"])
+    can_view_contact = bool(current_user and current_user.role.name in ["director", "admin"])
 
     return [
         attach_photos_and_apply_privacy(db, p, viewer_user_id=viewer_id, can_view_contact=can_view_contact)
@@ -99,7 +99,7 @@ def get_talent_profile_by_id(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Talent profile not found.")
 
     viewer_id = current_user.id if current_user else None
-    can_view_contact = bool(current_user and current_user.role in ["director", "admin"])
+    can_view_contact = bool(current_user and current_user.role.name in ["director", "admin"])
 
     return attach_photos_and_apply_privacy(db, profile, viewer_user_id=viewer_id, can_view_contact=can_view_contact)
 
