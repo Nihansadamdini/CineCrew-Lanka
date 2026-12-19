@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.database.session import Base, engine, get_db
 import app.models  # noqa: F401
 from app.routers import productions, availability, bookings
-
+from app.routers import talent
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,7 +21,7 @@ app.include_router(productions.tasks_router)
 app.include_router(productions.misc_router)
 app.include_router(availability.router)
 app.include_router(bookings.router)
-
+app.include_router(talent.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,6 +31,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(talent.router)
 
 @app.get("/health")
 def health():
