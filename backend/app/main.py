@@ -1,4 +1,5 @@
 from app.models.production import Production, ProductionMember, Task, TaskComment  # noqa: F401
+from app.models.booking import Booking, BookingStatusHistory, AvailabilitySlot 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -8,7 +9,7 @@ from app.core.config import settings
 
 from app.database.session import Base, engine, get_db
 import app.models  # noqa: F401
-from app.routers import productions
+from app.routers import productions, availability, bookings
 
 
 Base.metadata.create_all(bind=engine)
@@ -18,6 +19,8 @@ app = FastAPI(title=settings.APP_NAME)
 app.include_router(productions.router)
 app.include_router(productions.tasks_router)
 app.include_router(productions.misc_router)
+app.include_router(availability.router)
+app.include_router(bookings.router)
 
 
 app.add_middleware(
