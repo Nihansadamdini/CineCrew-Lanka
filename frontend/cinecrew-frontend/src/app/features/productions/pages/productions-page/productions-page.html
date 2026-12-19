@@ -1,0 +1,54 @@
+<div class="page">
+    <div class="bar">
+        <label>Viewing as:
+            <select [ngModel]="api.userId()" (ngModelChange)="switchUser($event)">
+                @for (u of users(); track u.id) {
+                <option [ngValue]="u.id">{{ u.name }} ({{ u.role }})</option>
+                }
+            </select>
+        </label>
+    </div>
+
+    @if (dash(); as d) {
+    <div class="stats">
+        <div class="stat"><b>{{ d.productions }}</b><span>Productions</span></div>
+        <div class="stat"><b>{{ d.tasks_total }}</b><span>Tasks</span></div>
+        <div class="stat"><b>{{ d.by_status.in_progress }}</b><span>In progress</span></div>
+        <div class="stat"><b>{{ d.by_status.done }}</b><span>Done</span></div>
+        <div class="stat warn"><b>{{ d.overdue }}</b><span>Overdue</span></div>
+    </div>
+    }
+
+    @if (isDirector()) {
+    <div class="panel">
+        <h3>New production</h3>
+        <div class="row">
+            <input [(ngModel)]="form.title" placeholder="Title" />
+            <select [(ngModel)]="form.type">
+                <option value="film">Film</option>
+                <option value="teledrama">Teledrama</option>
+                <option value="short_film">Short film</option>
+                <option value="other">Other</option>
+            </select>
+            <input type="date" [(ngModel)]="form.start_date" />
+            <input type="date" [(ngModel)]="form.end_date" />
+            <button (click)="create()">Create</button>
+        </div>
+        @if (error()) { <p class="err">{{ error() }}</p> }
+    </div>
+    }
+
+    <h3>{{ isDirector() ? 'My productions' : 'Productions I am part of' }}</h3>
+    <div class="grid">
+        @for (p of productions(); track p.id) {
+        <div class="card">
+            <h4>{{ p.title }}</h4>
+            <p>{{ p.type }} | {{ p.start_date ?? 'no start date' }} to {{ p.end_date ?? 'no end date' }}</p>
+            <a [routerLink]="['/productions', p.id]">Open board</a>
+            @if (isDirector()) { <button class="danger" (click)="remove(p.id)">Delete</button> }
+        </div>
+        } @empty {
+        <p>No productions yet.</p>
+        }
+    </div>
+</div>

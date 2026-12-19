@@ -18,3 +18,9 @@ class User(Base):
     updated_at = Column(DateTime, nullable=False, server_default=func.now(), onupdate=func.now())
 
     role = relationship("Role", back_populates="users")
+    talent_profile = relationship(
+      "TalentProfile",
+      back_populates="user",
+      uselist=False,
+      cascade="all, delete-orphan",
+    )
