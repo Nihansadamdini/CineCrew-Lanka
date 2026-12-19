@@ -32,23 +32,28 @@ The platform supports production management, talent discovery, casting recommend
 
 ## Repository Structure
 
+## Repository Structure
+
 ```text
 CineCrew-Lanka/
-├── frontend/
-│   └── cinecrew-frontend/
-├── backend/
-│   ├── app/
-│   └── alembic/
+├── Documents/                  # Mandatory submission documents (Proposal, WBS, SRS, ER Diagram, API Docs)
 ├── ai/
-│   └── casting-assistant/
+│   └── casting-assistant/      # Ollama + RAG AI Casting Assistant
+├── backend/
+│   ├── alembic/                # Database migrations
+│   ├── app/                    # FastAPI application source code
+│   ├── tests/                  # Backend unit tests
+│   ├── requirements.txt        # Python dependencies
+│   └── README.md               # Backend setup & run instructions
 ├── database/
 │   ├── seed_data/
 │   └── documentation/
-├── docs/
+├── docs/                       # Module READMEs & workflow docs (e.g., Production_Module_README.md)
+├── frontend/
+│   └── cinecrew-frontend/      # Angular frontend application
 ├── tests/
 │   ├── integration/
 │   └── system/
-├── .env.example
 ├── .gitignore
 └── README.md
 ```
@@ -75,7 +80,9 @@ Start the Angular development server:
 ng serve
 ```
 
-Open http://localhost:60448/
+Open the URL printed by Angular. By default, this is http://localhost:4200/.
+If port 4200 is already in use, start the server with `ng serve --port 4201`
+and open http://localhost:4201/.
 
 ### Backend
 

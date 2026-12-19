@@ -1,0 +1,141 @@
+.page {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+input,
+select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #6d28d9;
+    color: #fff;
+    cursor: pointer;
+}
+
+button.danger {
+    background: #c0392b;
+}
+
+button.x {
+    padding: 0 6px;
+    margin-left: 4px;
+    background: #999;
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    background: #eee;
+    border-radius: 14px;
+    padding: 4px 10px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 12px;
+    overflow-x: auto;
+}
+
+.column {
+    background: #f3f3f6;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.list {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: grab;
+}
+
+.badge {
+    align-self: flex-start;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.badge.low {
+    background: #27ae60;
+}
+
+.badge.medium {
+    background: #f39c12;
+}
+
+.badge.high {
+    background: #c0392b;
+}
+
+.cdk-drag-preview {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    border-radius: 8px;
+}
+
+.cdk-drag-placeholder {
+    opacity: .3;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    width: min(520px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+}
+
+.err {
+    color: #c0392b;
+}

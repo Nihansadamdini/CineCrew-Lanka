@@ -4,6 +4,9 @@ import { AiCastingPage } from './features/ai-casting/pages/ai-casting-page/ai-ca
 import { TalentPage } from './features/talent/pages/talent-page/talent-page';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { ProductionsPage } from './features/productions/pages/productions-page/productions-page';
+import { ProductionBoardPage } from './features/productions/pages/production-board-page/production-board-page';
+
 
 export const routes: Routes = [
   {
@@ -31,7 +34,20 @@ export const routes: Routes = [
         path: '',
         redirectTo: 'ai-casting',
         pathMatch: 'full'
-      }
+      },
+
+      {
+        path: 'productions',
+        component: ProductionsPage,
+        data: { title: 'My Productions', subtitle: 'Create and manage your productions' }
+      },
+      {
+        path: 'productions/:id',
+        component: ProductionBoardPage,
+        data: { title: 'Production Board', subtitle: 'Drag tasks across the board' }
+      },
+      { path: 'production-board', redirectTo: 'productions', pathMatch: 'full' },
+
     ]
   }
 ];
