@@ -3,43 +3,52 @@ from retrieval.profileRAG import retrieve_actor_info
 from tools.actor_filter import filter_actors
 
 
-# 1. Define casting requirements
+# Casting requirements
 requirements = {
-    "gender": "Male",
+    "gender": "male",
     "min_age": 25,
     "max_age": 35,
-    "skills": ["martial arts"],
-    "languages": ["Sinhala"],
-    "availability": "Available"
+    "skills": ["martial arts", "action acting"],
+    "languages": ["sinhala", "english"],
+    "availability": "available for filming"
 }
 
 
-# 2. Search for relevant actors using RAG
-query = "Find a male actor aged 25 to 35 with martial arts skills"
+# Generate search query
+query = (
+    f"Find a {requirements['gender']} actor "
+    f"aged {requirements['min_age']} to {requirements['max_age']} "
+    f"with skills in {', '.join(requirements['skills'])}"
+)
 
-retrieved_actors = retrieve_actor_info(query)
+
+# Step 1: Retrieve actors using metadata filters
+retrieved_actors = retrieve_actor_info(query, requirements)
 
 
-# 3. Filter the retrieved actors
+print("\n========== RETRIEVED ACTORS ==========\n")
+
+for actor in retrieved_actors:
+    print(actor.page_content)
+    print("----------------------------------------")
+
+
+# Step 2: Filter eligible actors
 eligible_actors = filter_actors(
     retrieved_actors,
     requirements
 )
 
 
-# 4. Display results
 print("\n========== ELIGIBLE ACTORS ==========\n")
 
-if eligible_actors:
+for actor in eligible_actors:
 
-    for actor in eligible_actors:
-        print("Name:", actor["name"])
-        print("Age:", actor["age"])
-        print("Gender:", actor["gender"])
-        print("Skills:", actor["skills"])
-        print("Languages:", actor["languages"])
-        print("Availability:", actor["availability"])
-        print("------------------------------------")
+    print("Name:", actor["name"])
+    print("Age:", actor["age"])
+    print("Gender:", actor["gender"])
+    print("Skills:", actor["skills"])
+    print("Languages:", actor["languages"])
+    print("Availability:", actor["availability"])
 
-else:
-    print("No actors satisfy the casting requirements.")
+    print("----------------------------------------")
