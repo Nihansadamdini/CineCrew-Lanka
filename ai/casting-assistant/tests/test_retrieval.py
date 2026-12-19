@@ -1,13 +1,25 @@
+
 from retrieval.profileRAG import retrieve_actor_info
 
 
-query = "Female actor with singing and dancing skills"
+requirements = {
+    "gender": "male",
+    "min_age": 25,
+    "max_age": 35,
+    "skills": ["martial arts", "action acting"],
+    "languages": ["sinhala", "english"],
+    "availability": "available for filming"
+}
 
-results = retrieve_actor_info(query)
+query = "Male actor with martial arts and action acting skills"
+
+results = retrieve_actor_info(query, requirements)
+
 
 print("\n========== RETRIEVED ACTORS ==========\n")
 
 for result in results:
+
     print("Metadata:", result.metadata)
     print(result.page_content)
     print("----------------------------------------")
