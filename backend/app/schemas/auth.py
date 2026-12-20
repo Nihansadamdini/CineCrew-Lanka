@@ -1,7 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
-# Roles a person can pick when registering.
-# team_member is added by a director, admin is created by seed script.
+# team_member is added by a director, admin is created by the seed script
 SELF_REGISTER_ROLES = {
     "director_producer",
     "talent",
@@ -9,6 +8,12 @@ SELF_REGISTER_ROLES = {
     "location_owner",
     "sponsor",
 }
+
+
+def check_password_strength(value: str) -> str:
+    if not any(c.isalpha() for c in value) or not any(c.isdigit() for c in value):
+        raise ValueError("Password must contain at least one letter and one number")
+    return value
 
 
 class RegisterRequest(BaseModel):
@@ -26,9 +31,7 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def strong_password(cls, v: str) -> str:
-        if not any(c.isalpha() for c in v) or not any(c.isdigit() for c in v):
-            raise ValueError("Password must contain at least one letter and one number")
-        return v
+        return check_password_strength(v)
 
     @field_validator("role")
     @classmethod
@@ -48,6 +51,20 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("new_password")
+    @classmethod
+    def strong_password(cls, v: str) -> str:
+        return check_password_strength(v)
 
 
 class UserResponse(BaseModel):
