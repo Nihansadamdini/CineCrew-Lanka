@@ -1,3 +1,5 @@
+from app.models.production import Production, ProductionMember, Task, TaskComment  # noqa: F401
+from app.models.booking import Booking, BookingStatusHistory, AvailabilitySlot 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -5,9 +7,26 @@ from sqlalchemy.orm import Session
 from app.routers import dev
 from app.routers import auth, dev, users
 from app.core.config import settings
-from app.database.session import get_db
+
+from app.database.session import Base, engine, get_db
+import app.models  # noqa: F401
+from app.routers import productions, availability, bookings
+from app.routers import talent
+
+from pathlib import Path 
+from fastapi.staticfiles import StaticFiles 
+from app.routers import photos 
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.APP_NAME)
+
+app.include_router(productions.router)
+app.include_router(productions.tasks_router)
+app.include_router(productions.misc_router)
+app.include_router(availability.router)
+app.include_router(bookings.router)
+app.include_router(talent.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,10 +35,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+feature/auth-setup
 app.include_router(dev.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(dev.router)
+
+
+app.include_router(talent.router)
+
+Path("uploads").mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+app.include_router(photos.router)
+main
 
 @app.get("/health")
 def health():
