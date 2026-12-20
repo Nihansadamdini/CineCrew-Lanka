@@ -4,7 +4,8 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
+from app.routers import dev
+from app.routers import auth, dev, users
 from app.core.config import settings
 
 from app.database.session import Base, engine, get_db
@@ -34,12 +35,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+feature/auth-setup
+app.include_router(dev.router)
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(dev.router)
+
 
 app.include_router(talent.router)
 
 Path("uploads").mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.include_router(photos.router)
+main
 
 @app.get("/health")
 def health():
