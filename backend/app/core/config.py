@@ -19,6 +19,16 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    PASSWORD_RESET_EXPIRE_MINUTES: int = 30
+    POLICY_VERSION: str = "1.0"
+
+    # Email (SMTP). If SMTP_HOST is empty, emails are printed in the terminal (development mode)
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = "no-reply@cinecrew.lk"
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
