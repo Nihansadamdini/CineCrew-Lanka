@@ -40,19 +40,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-feature/auth-setup
-app.include_router(dev.router)
-app.include_router(auth.router)
-app.include_router(users.router)
-app.include_router(dev.router)
 
-
-app.include_router(talent.router)
 
 Path("uploads").mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.include_router(photos.router)
-main
 
 @app.get("/health")
 def health():
