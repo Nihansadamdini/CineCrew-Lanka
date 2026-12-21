@@ -23,8 +23,12 @@
             <svg lucideBell></svg>
         </button>
 
-        <button class="user-avatar" aria-label="User profile">
-            T
+        <button class="user-avatar" [attr.aria-label]="'Signed in as ' + userName()" [title]="userName()">
+            {{ userInitial() }}
+        </button>
+
+        <button class="header-action" aria-label="Log out" title="Log out" (click)="logout()">
+            <svg lucideLogOut></svg>
         </button>
     </div>
 

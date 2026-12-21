@@ -95,7 +95,7 @@ def forgot_password(data: ForgotPasswordRequest, db: Session = Depends(get_db)):
         )
         db.commit()
 
-        link = f"{settings.FRONTEND_URL}/reset-password?token={token}"
+        link = f"{settings.FRONTEND_URL}/auth/reset-password?token={token}"
         body = (
             f"Hello {user.full_name},\n\n"
             f"Use this link to reset your CineCrew Lanka password "
