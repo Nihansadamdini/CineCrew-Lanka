@@ -33,7 +33,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
- feature/auth-setup
 
 # auth and users
 app.include_router(auth.router)
@@ -49,20 +48,14 @@ app.include_router(availability.router)
 app.include_router(bookings.router)
 app.include_router(talent.router)
 
-
-main
-
 # photos
 Path("uploads").mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.include_router(photos.router)
-feature/auth-setup
 
 # development helpers (remove before the final submission)
 app.include_router(dev.router)
 
-
- main
 
 @app.get("/health")
 def health():
