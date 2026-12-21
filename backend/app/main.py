@@ -1,58 +1,61 @@
-from app.models.production import Production, ProductionMember, Task, TaskComment  # noqa: F401
-from app.models.booking import Booking, BookingStatusHistory, AvailabilitySlot 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app.routers import dev
-from app.routers import auth, dev, users
+
+import app.models  # noqa: F401  (loads all models)
 from app.core.config import settings
-from app.routers import admin, auth, categories, dev, users
-from app.database.session import Base, engine, get_db
-import app.models  # noqa: F401
-from app.routers import productions, availability, bookings
-from app.routers import talent
+from app.database.session import get_db
+from app.routers import (
+    admin,
+    auth,
+    availability,
+    bookings,
+    categories,
+    dev,
+    photos,
+    productions,
+    talent,
+    users,
+)
 
-from pathlib import Path 
-from fastapi.staticfiles import StaticFiles 
-from app.routers import photos 
-
-
-Base.metadata.create_all(bind=engine)
+# Tables are created ONLY by Alembic (alembic upgrade head). Do not use create_all here.
 
 app = FastAPI(title=settings.APP_NAME)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.FRONTEND_URL, "http://127.0.0.1:4200"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# auth and users
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(admin.router)
+app.include_router(categories.router)
+
+# productions, bookings, talent
 app.include_router(productions.router)
 app.include_router(productions.tasks_router)
 app.include_router(productions.misc_router)
 app.include_router(availability.router)
 app.include_router(bookings.router)
 app.include_router(talent.router)
-app.include_router(auth.router)
-app.include_router(users.router)
-app.include_router(admin.router)
-app.include_router(categories.router)
-app.include_router(dev.router)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-feature/auth-setup
-app.include_router(dev.router)
-app.include_router(auth.router)
-app.include_router(users.router)
-app.include_router(dev.router)
 
-
-app.include_router(talent.router)
-
+# photos
 Path("uploads").mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.include_router(photos.router)
-main
+
+# development helpers (remove before the final submission)
+app.include_router(dev.router)
+
 
 @app.get("/health")
 def health():
