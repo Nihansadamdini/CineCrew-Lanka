@@ -71,6 +71,15 @@ export const PLAIN_STYLES = `
   .error { border: 2px solid #000; padding: 8px; margin: 8px 0; font-weight: bold; }
   .ok { border: 1px solid #000; padding: 8px; margin: 8px 0; }
   .note { font-size: 12px; }
+  input, select, textarea { max-width: 100%; box-sizing: border-box; }
+  @media (max-width: 640px) {
+    :host { padding: 8px; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr.head-row { display: none; }
+    table.stack tr { border: 2px solid #000; margin-bottom: 12px; }
+    table.stack td { border: none; border-bottom: 1px solid #000; padding: 6px 8px; }
+    table.stack td::before { content: attr(data-label) ": "; font-weight: bold; }
+  }
 `;
 
 @Injectable({ providedIn: 'root' })

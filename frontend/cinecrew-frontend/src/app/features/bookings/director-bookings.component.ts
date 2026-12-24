@@ -27,30 +27,30 @@ import {
     @if (items().length === 0) {
       <p>No bookings to show.</p>
     } @else {
-      <table>
-        <tr>
-          <th>#</th><th>Person</th><th>Type</th><th>Start</th><th>End</th>
-          <th>Status</th><th>Actions</th>
-        </tr>
-        @for (b of items(); track b.id) {
-          <tr>
-            <td>{{ b.id }}</td>
-            <td>{{ b.target_user_id }}</td>
-            <td>{{ b.target_type }}</td>
-            <td>{{ b.start_date }}</td>
-            <td>{{ b.end_date }}</td>
-            <td>{{ b.status }}</td>
-            <td>
-              @if (b.status === 'Accepted') {
-                <button (click)="act(b, 'confirm')">Confirm</button>
-              }
-              @if (b.status === 'Requested' || b.status === 'Accepted' || b.status === 'Confirmed') {
-                <button (click)="act(b, 'cancel')">Cancel</button>
-              }
-            </td>
+        <table class="stack">
+          <tr class="head-row">
+            <th>#</th><th>Person</th><th>Type</th><th>Start</th><th>End</th>
+            <th>Status</th><th>Actions</th>
           </tr>
-        }
-      </table>
+          @for (b of items(); track b.id) {
+            <tr>
+              <td data-label="Booking #">{{ b.id }}</td>
+              <td data-label="Person">{{ b.target_user_id }}</td>
+              <td data-label="Type">{{ b.target_type }}</td>
+              <td data-label="Start">{{ b.start_date }}</td>
+              <td data-label="End">{{ b.end_date }}</td>
+              <td data-label="Status">{{ b.status }}</td>
+              <td data-label="Actions">
+                @if (b.status === 'Accepted') {
+                  <button (click)="act(b, 'confirm')">Confirm</button>
+                }
+                @if (b.status === 'Requested' || b.status === 'Accepted' || b.status === 'Confirmed') {
+                  <button (click)="act(b, 'cancel')">Cancel</button>
+                }
+              </td>
+            </tr>
+          }
+        </table>
     }
   `,
 })

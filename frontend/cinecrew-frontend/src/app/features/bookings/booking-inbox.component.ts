@@ -27,21 +27,21 @@ import {
     @if (items().length === 0) {
       <p>No booking requests.</p>
     } @else {
-      <table>
-        <tr>
+      <table class="stack">
+        <tr class="head-row">
           <th>#</th><th>From director</th><th>Production</th><th>Start</th><th>End</th>
           <th>Details</th><th>Status</th><th>Actions</th>
         </tr>
         @for (b of items(); track b.id) {
           <tr>
-            <td>{{ b.id }}</td>
-            <td>{{ b.director_id }}</td>
-            <td>{{ b.production_id }}</td>
-            <td>{{ b.start_date }}</td>
-            <td>{{ b.end_date }}</td>
-            <td>{{ b.details }}</td>
-            <td>{{ b.status }}</td>
-            <td>
+            <td data-label="Booking #">{{ b.id }}</td>
+            <td data-label="From director">{{ b.director_id }}</td>
+            <td data-label="Production">{{ b.production_id }}</td>
+            <td data-label="Start">{{ b.start_date }}</td>
+            <td data-label="End">{{ b.end_date }}</td>
+            <td data-label="Details">{{ b.details }}</td>
+            <td data-label="Status">{{ b.status }}</td>
+            <td data-label="Actions">
               @if (b.status === 'Requested') {
                 <button (click)="act(b, 'accept')">Accept</button>
                 <button (click)="act(b, 'decline')">Decline</button>
